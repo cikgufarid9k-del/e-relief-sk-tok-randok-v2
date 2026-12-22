@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>e-RELIEF SK Tok Randok</title>
+
+<style>
+:root {
+  --green: #153b32;
+  --green2: #246b50;
+  --bg: #f3f6f4;
+  --white: #ffffff;
+  --text: #20332c;
+  --muted: #718078;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 25px 20px 30px;
+  border-radius: 0 0 24px 24px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.school {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 5px;
+}
+
+.version {
+  background: #ffffff20;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+header h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 13px;
+  color: #d3e5db;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 16px 40px;
+}
+
+.date-box {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.date-box small {
+  color: var(--muted);
+}
+
+.date-box h3 {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.section-title {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.menu-card {
+  background: white;
+  padding: 20px 15px;
+  border-radius: 16px;
+  border: 1px solid #e9eeea;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s;
+  min-height: 135px;
+}
+
+.menu-card:active {
+  transform: scale(.97);
+}
+
+.menu-icon {
+  font-size: 27px;
+  margin-bottom: 13px;
+}
+
+.menu-card h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.menu-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.menu-card.primary {
+  background: #e7f2eb;
+  border-color: #cfe4d5;
+}
+
+.content {
+  display: none;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 22px;
+}
+
+.content.active {
+  display: block;
+}
+
+.content h2 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.back {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 9px;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (min-width: 650px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="logo">🎓 e-RELIEF</div>
+      <div class="school">SK TOK RANDOK</div>
+    </div>
+    <div class="version">VERSI 2.0</div>
+  </div>
+
+  <h1>Pengurusan Guru Ganti</h1>
+  <p>Sistem pengurusan dan agihan guru ganti secara sistematik, mudah dan adil.</p>
+</header>
+
+<main class="container">
+
+  <div class="date-box">
+    <small>SELAMAT DATANG KE e-RELIEF</small>
+    <h3 id="today">Memuatkan tarikh...</h3>
+  </div>
+
+  <h2 class="section-title">Menu Utama</h2>
+
+  <div class="menu-grid" id="menu">
+
+    <button class="menu-card primary" onclick="openPage('jana')">
+      <div class="menu-icon">📅</div>
+      <h3>Jana Jadual Ganti</h3>
+      <p>Rekod ketidakhadiran dan jana agihan guru ganti.</p>
+    </button>
+
+    <button class="menu-card" onclick="openPage('guru')">
+      <div class="menu-icon">👨‍🏫</div>
+      <h3>Pengurusan Guru</h3>
+      <p>Senarai guru dan pentadbir sekolah.</p>
+    </button>
+
+    <button class="menu-card" onclick="openPage('waktu')">
+      <div class="menu-icon">🕒</div>
+      <h3>Jadual Waktu</h3>
+      <p>Pengurusan jadual waktu kelas dan guru.</p>
+    </button>
+
+    <button class="menu-card" onclick="openPage('sejarah')">
+      <div class="menu-icon">📚</div>
+      <h3>Sejarah Agihan</h3>
+      <p>Semak rekod agihan guru ganti terdahulu.</p>
+    </button>
+
+    <button class="menu-card" onclick="openPage('laporan')">
+      <div class="menu-icon">📊</div>
+      <h3>Laporan</h3>
+      <p>Laporan dan statistik guru ganti.</p>
+    </button>
+
+    <button class="menu-card" onclick="openPage('tetapan')">
+      <div class="menu-icon">⚙️</div>
+      <h3>Tetapan Sistem</h3>
+      <p>Konfigurasi dan maklumat sekolah.</p>
+    </button>
+
+  </div>
+
+  <section id="jana" class="content">
+    <h2>📅 Jana Jadual Ganti</h2>
+    <p>Modul rekod ketidakhadiran dan agihan guru ganti akan dibangunkan di sini.</p>
+    <button class="back" onclick="home()">Kembali ke Menu</button>
+  </section>
+
+  <section id="guru" class="content">
+    <h2>👨‍🏫 Pengurusan Guru</h2>
+    <p>Modul senarai guru, Guru Besar dan Penolong Kanan akan dibangunkan di sini.</p>
+    <button class="back" onclick="home()">Kembali ke Menu</button>
+  </section>
+
+  <section id="waktu" class="content">
+    <h2>🕒 Jadual Waktu</h2>
+    <p>Modul jadual waktu 11 kelas utama akan dibangunkan di sini.</p>
+    <button class="back" onclick="home()">Kembali ke Menu</button>
+  </section>
+
+  <section id="sejarah" class="content">
+    <h2>📚 Sejarah Agihan</h2>
+    <p>Rekod sejarah agihan guru ganti akan dipaparkan di sini.</p>
+    <button class="back" onclick="home()">Kembali ke Menu</button>
+  </section>
+
+  <section id="laporan" class="content">
+    <h2>📊 Laporan</h2>
+    <p>Modul laporan dan statistik akan dibangunkan di sini.</p>
+    <button class="back" onclick="home()">Kembali ke Menu</button>
+  </section>
+
+  <section id="tetapan" class="content">
+    <h2>⚙️ Tetapan Sistem</h2>
+    <p>Maklumat dan konfigurasi sistem sekolah akan dibangunkan di sini.</p>
+    <button class="back" onclick="home()">Kembali ke Menu</button>
+  </section>
+
+</main>
+
+<footer>
+  e-RELIEF SK TOK RANDOK<br>
+  Sistem Pengurusan Guru Ganti
+</footer>
+
+<script>
+const now = new Date();
+
+document.getElementById("today").textContent =
+  now.toLocaleDateString("ms-MY", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+function openPage(id) {
+  document.getElementById("menu").style.display = "none";
+
+  document.querySelectorAll(".content").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function home() {
+  document.querySelectorAll(".content").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById("menu").style.display = "grid";
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+</script>
+
+</body>
+</html>

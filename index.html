@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -8,317 +7,201 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6f4;color:#20332c}
-header{background:#153b32;color:white;padding:25px 20px 30px;border-radius:0 0 22px 22px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:bold}
-.small{font-size:12px;color:#d1e4d9;margin-top:5px}
+header{background:#153b32;color:white;padding:22px 18px 25px;border-radius:0 0 20px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:21px;font-weight:bold}.small{font-size:12px;color:#d1e4d9;margin-top:5px}
 .version{background:#ffffff20;padding:8px 12px;border-radius:20px;font-size:11px}
-header h1{font-size:26px;margin:30px 0 8px}
-header p{font-size:13px;color:#d1e4d9;line-height:1.5}
-.container{max-width:850px;margin:auto;padding:20px 15px 40px}
-.datebox,.panel,.stat,.menu-card{background:white;border-radius:15px;padding:17px;margin-bottom:14px}
-.datebox small,.muted{color:#78857e;font-size:12px}
-.datebox h3{font-size:15px;margin-bottom:0}
-h2{font-size:19px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.menu-card{border:1px solid #e8eee9;text-align:left;min-height:125px;cursor:pointer;margin:0}
-.menu-card:active{transform:scale(.98)}
-.menu-card strong{display:block;margin:10px 0 7px}
-.menu-card p{font-size:12px;color:#78857e;line-height:1.5;margin:0}
+header h1{font-size:24px;margin:24px 0 8px}header p{font-size:13px;color:#d1e4d9;line-height:1.5}
+.container{max-width:850px;margin:auto;padding:18px 14px 40px}
+.panel,.datebox,.stat,.menu-card{background:white;border-radius:14px;padding:16px;margin-bottom:13px}
+h2{font-size:19px}.muted,.datebox small{color:#78857e;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.menu-card{border:1px solid #e8eee9;text-align:left;min-height:116px;cursor:pointer;margin:0;width:100%;color:#20332c}
+.menu-card strong{display:block;margin:9px 0 6px}.menu-card p{font-size:12px;color:#78857e;line-height:1.45;margin:0}
 .primary{background:#e5f1e9;border-color:#cce1d2}
-button{font-family:inherit}
-.btn{background:#174b3c;color:white;border:0;border-radius:9px;padding:12px 15px;cursor:pointer;font-size:13px}
-.btn.secondary{background:#e7eee9;color:#244438}
-.btn.danger{background:#a93434}
-.btn.full{width:100%}
+button{font-family:inherit}.btn{background:#174b3c;color:white;border:0;border-radius:9px;padding:11px 14px;cursor:pointer;font-size:13px}
+.btn.secondary{background:#e7eee9;color:#244438}.btn.danger{background:#a93434}.btn.full{width:100%}
 input,select{width:100%;padding:12px;border:1px solid #d6dfd9;border-radius:9px;font-size:14px;background:white;color:#20332c}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{text-align:center;padding:13px 5px}
-.stat b{display:block;font-size:23px;color:#174b3c}
-.stat span{font-size:11px;color:#78857e}
-.section{display:none}
-.section.active{display:block}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;padding:12px 5px}
+.stat b{display:block;font-size:22px;color:#174b3c}.stat span{font-size:11px;color:#78857e}
+.section{display:none}.section.active{display:block}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .teacher{background:white;border:1px solid #e4eae5;border-radius:12px;padding:14px;margin:10px 0}
-.teacher-top{display:flex;justify-content:space-between;gap:8px}
-.teacher-name{font-weight:bold;font-size:15px}
+.teacher-top{display:flex;justify-content:space-between;gap:8px}.teacher-name{font-weight:bold;font-size:15px}
 .teacher-info{font-size:12px;color:#718078;margin-top:6px;line-height:1.6}
-.actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.actions button{padding:8px 11px;font-size:12px}
+.actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.actions button{padding:8px 11px;font-size:12px}
 .badge{font-size:10px;background:#e3f2e7;color:#21613b;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.badge.off{background:#f9e5e5;color:#a33}
-.form-actions{display:flex;gap:8px;margin-top:18px}
-.form-actions button{flex:1}
-.empty{text-align:center;color:#7b8981;padding:25px;font-size:13px}
-.back{margin-bottom:15px}
-footer{text-align:center;color:#849088;font-size:11px;padding:25px}
+.badge.off{background:#f9e5e5;color:#a33}.form-actions{display:flex;gap:8px;margin-top:17px}.form-actions button{flex:1}
+.empty{text-align:center;color:#7b8981;padding:24px;font-size:13px}.back{margin-bottom:14px}
+#loginView{max-width:440px;margin:25px auto;padding:0 14px}
+#appView{display:none}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.notice{font-size:12px;padding:10px;border-radius:9px;background:#fff4d9;color:#72540b;margin:10px 0}
+footer{text-align:center;color:#849088;font-size:11px;padding:22px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+<div id="loginView">
+ <div class="panel">
+  <div class="logo">🎓 e-RELIEF</div><div class="small" style="color:#78857e">SK TOK RANDOK</div>
+  <h2>Log Masuk</h2>
+  <p class="muted">Gunakan akaun yang telah didaftarkan oleh Admin Utama.</p>
+  <label>Alamat e-mel</label><input id="email" type="email" autocomplete="username" placeholder="nama@sekolah.edu.my">
+  <label>Kata laluan</label><input id="password" type="password" autocomplete="current-password" placeholder="Kata laluan">
+  <button class="btn full" style="margin-top:16px" onclick="login()">Log Masuk</button>
+  <p id="loginMessage" class="muted" role="status"></p>
+ </div>
+</div>
 
+<div id="appView">
 <header>
  <div class="top">
-  <div>
-   <div class="logo">🎓 e-RELIEF</div>
-   <div class="small">SK TOK RANDOK</div>
-  </div>
-  <div class="version">VERSI 2.0</div>
+  <div><div class="logo">🎓 e-RELIEF</div><div class="small">SK TOK RANDOK</div></div>
+  <div class="top-actions"><span class="version" id="roleBadge">PENGGUNA</span><button class="btn secondary" onclick="logout()">Log Keluar</button></div>
  </div>
  <h1>Pengurusan Guru Ganti</h1>
  <p>Sistem pengurusan dan agihan guru ganti secara sistematik, mudah dan adil.</p>
 </header>
-
 <main class="container">
-
-<section id="home" class="section active">
- <div class="datebox">
-  <small>SELAMAT DATANG KE e-RELIEF</small>
-  <h3 id="today"></h3>
- </div>
- <h2>Menu Utama</h2>
- <div class="grid">
-  <button class="menu-card primary" onclick="show('guru')">
-   <div>📅</div><strong>Pengurusan Guru</strong>
-   <p>Tambah, edit dan urus senarai guru.</p>
-  </button>
-  <button class="menu-card" onclick="show('jana')">
-   <div>🗓️</div><strong>Jana Jadual Ganti</strong>
-   <p>Rekod ketidakhadiran dan agihan guru.</p>
-  </button>
-  <button class="menu-card" onclick="show('waktu')">
-   <div>🕒</div><strong>Jadual Waktu</strong>
-   <p>Pengurusan jadual 11 kelas utama.</p>
-  </button>
-  <button class="menu-card" onclick="show('sejarah')">
-   <div>📚</div><strong>Sejarah Agihan</strong>
-   <p>Semak rekod agihan terdahulu.</p>
-  </button>
-  <button class="menu-card" onclick="show('laporan')">
-   <div>📊</div><strong>Laporan</strong>
-   <p>Laporan dan statistik guru ganti.</p>
-  </button>
-  <button class="menu-card" onclick="show('tetapan')">
-   <div>⚙️</div><strong>Tetapan Sistem</strong>
-   <p>Maklumat dan konfigurasi sekolah.</p>
-  </button>
- </div>
-</section>
-
-<section id="guru" class="section">
- <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
- <div class="toolbar">
-  <h2>👨‍🏫 Pengurusan Guru</h2>
-  <button class="btn" onclick="newTeacher()">+ Tambah Guru</button>
- </div>
-
- <div class="stats">
-  <div class="stat"><b id="total">0</b><span>Jumlah Guru</span></div>
-  <div class="stat"><b id="activeCount">0</b><span>Guru Aktif</span></div>
-  <div class="stat"><b id="adminCount">0</b><span>Pentadbir</span></div>
- </div>
-
- <div id="teacherForm" class="panel" style="display:none">
-  <h3 id="formTitle">Tambah Guru</h3>
-  <label>Nama penuh guru</label>
-  <input id="name" placeholder="Contoh: Ahmad bin Ali">
-  <label>Jawatan / Kategori</label>
-  <select id="role">
-   <option value="Guru Akademik">Guru Akademik</option>
-   <option value="Guru Besar">Guru Besar</option>
-   <option value="Penolong Kanan Pentadbiran">Penolong Kanan Pentadbiran</option>
-   <option value="Penolong Kanan HEM">Penolong Kanan HEM</option>
-   <option value="Penolong Kanan Kokurikulum">Penolong Kanan Kokurikulum</option>
-  </select>
-  <label>Status</label>
-  <select id="status">
-   <option value="Aktif">Aktif</option>
-   <option value="Tidak Aktif">Tidak Aktif</option>
-  </select>
-  <div class="form-actions">
-   <button class="btn secondary" onclick="cancelForm()">Batal</button>
-   <button class="btn" onclick="saveTeacher()">Simpan Guru</button>
+ <section id="home" class="section active">
+  <div class="datebox"><small>SELAMAT DATANG KE e-RELIEF</small><h3 id="today"></h3><div class="muted" id="welcomeName"></div></div>
+  <h2>Menu Utama</h2>
+  <div class="grid">
+   <button class="menu-card primary" onclick="show('guru')"><div>👨‍🏫</div><strong>Pengurusan Guru</strong><p>Tambah, edit dan urus senarai guru.</p></button>
+   <button class="menu-card" onclick="show('jana')"><div>🗓️</div><strong>Jana Jadual Ganti</strong><p>Rekod ketidakhadiran dan agihan guru.</p></button>
+   <button class="menu-card" onclick="show('waktu')"><div>🕒</div><strong>Jadual Waktu</strong><p>Pengurusan jadual 11 kelas utama.</p></button>
+   <button class="menu-card" onclick="show('sejarah')"><div>📚</div><strong>Sejarah Agihan</strong><p>Semak rekod agihan terdahulu.</p></button>
+   <button class="menu-card" onclick="show('laporan')"><div>📊</div><strong>Laporan</strong><p>Laporan dan statistik guru ganti.</p></button>
+   <button class="menu-card" onclick="show('tetapan')"><div>⚙️</div><strong>Tetapan Sistem</strong><p>Maklumat dan konfigurasi sekolah.</p></button>
   </div>
- </div>
+ </section>
 
- <label>🔎 Cari nama guru</label>
- <input id="search" placeholder="Taip nama guru..." oninput="renderTeachers()">
-
- <div id="teacherList"></div>
-</section>
-
-<section id="jana" class="section">
- <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
- <div class="panel"><h2>Jana Jadual Ganti</h2>
- <p class="muted">Modul ini akan dibina dalam fasa seterusnya.</p></div>
-</section>
-<section id="waktu" class="section">
- <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
- <div class="panel"><h2>Jadual Waktu</h2>
- <p class="muted">Pengurusan jadual waktu 11 kelas utama akan dibina di sini.</p></div>
-</section>
-<section id="sejarah" class="section">
- <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
- <div class="panel"><h2>Sejarah Agihan</h2>
- <p class="muted">Rekod sejarah akan dipaparkan di sini.</p></div>
-</section>
-<section id="laporan" class="section">
- <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
- <div class="panel"><h2>Laporan</h2>
- <p class="muted">Laporan guru ganti akan dibina di sini.</p></div>
-</section>
-<section id="tetapan" class="section">
- <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
- <div class="panel"><h2>Tetapan Sistem</h2>
- <p class="muted">Tetapan sekolah akan dibina di sini.</p></div>
-</section>
-
+ <section id="guru" class="section">
+  <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
+  <div class="toolbar"><h2>👨‍🏫 Pengurusan Guru</h2><button id="addTeacherBtn" class="btn" onclick="newTeacher()">+ Tambah Guru</button></div>
+  <div class="stats">
+   <div class="stat"><b id="total">0</b><span>Jumlah Guru</span></div>
+   <div class="stat"><b id="activeCount">0</b><span>Guru Aktif</span></div>
+   <div class="stat"><b id="adminCount">0</b><span>Pentadbir</span></div>
+  </div>
+  <div id="teacherForm" class="panel" style="display:none">
+   <h3 id="formTitle">Tambah Guru</h3>
+   <label>Nama penuh guru</label><input id="name" placeholder="Contoh: Ahmad bin Ali">
+   <label>Jawatan / Kategori</label><select id="teacherRole">
+    <option>Guru Akademik</option><option>Guru Besar</option><option>Penolong Kanan Pentadbiran</option><option>Penolong Kanan HEM</option><option>Penolong Kanan Kokurikulum</option>
+   </select>
+   <label>Status</label><select id="status"><option>Aktif</option><option>Tidak Aktif</option></select>
+   <div class="form-actions"><button class="btn secondary" onclick="cancelForm()">Batal</button><button class="btn" onclick="saveTeacher()">Simpan Guru</button></div>
+  </div>
+  <label>🔎 Cari nama guru</label><input id="search" placeholder="Taip nama guru..." oninput="renderTeachers()">
+  <div id="teacherList"><div class="empty">Memuatkan data guru...</div></div>
+ </section>
+ <section id="jana" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Jana Jadual Ganti</h2><p class="muted">Modul agihan automatik akan dibina selepas jadual guru disahkan.</p></div></section>
+ <section id="waktu" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Jadual Waktu</h2><p class="muted">Pengurusan jadual waktu 11 kelas utama.</p></div></section>
+ <section id="sejarah" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Sejarah Agihan</h2><p class="muted">Rekod sejarah akan dipaparkan di sini.</p></div></section>
+ <section id="laporan" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Laporan</h2><p class="muted">Laporan guru ganti akan dibina di sini.</p></div></section>
+ <section id="tetapan" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Tetapan Sistem</h2><p class="muted">Tetapan sekolah akan dibina di sini.</p></div></section>
 </main>
-
 <footer>e-RELIEF SK TOK RANDOK<br>Sistem Pengurusan Guru Ganti</footer>
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const KEY = "erelief_sk_tok_randok_teachers_v1";
-let teachers = [];
-let editingId = null;
+/* GANTIKAN nilai ini dengan Project URL dan Publishable key projek Supabase anda. */
+const SUPABASE_URL = "https://quuumshghegsfahbyovw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W2lQQo9WHiY2V4rPfj1ElA_Y8mzHHM3";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-try {
- teachers = JSON.parse(localStorage.getItem(KEY) || "[]");
- if (!Array.isArray(teachers)) teachers = [];
-} catch(e) { teachers = []; }
+let currentUser = null, currentProfile = null, teachers = [], editingId = null;
 
-document.getElementById("today").textContent =
- new Date().toLocaleDateString("ms-MY", {
- weekday:"long",day:"numeric",month:"long",year:"numeric"
- });
+document.getElementById("today").textContent = new Date().toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
-function persist() {
- try {
-  localStorage.setItem(KEY,JSON.stringify(teachers));
-  return true;
- } catch(e) {
-  alert("Data tidak dapat disimpan dalam pelayar ini.");
-  return false;
- }
+function isAdmin(){return currentProfile && ["admin_utama","pentadbir"].includes(currentProfile.role);}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function message(t){document.getElementById("loginMessage").textContent=t;}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){message("Masukkan e-mel dan kata laluan.");return;}
+ message("Sedang log masuk...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){message("Log masuk gagal: "+error.message);return;}
+ await loadApp();
 }
-
-function show(id) {
+async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;document.getElementById("appView").style.display="none";document.getElementById("loginView").style.display="block";message("Anda telah log keluar.");}
+async function loadApp(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){document.getElementById("appView").style.display="none";document.getElementById("loginView").style.display="block";return;}
+ currentUser=user;
+ const {data:profile,error}=await db.from("profiles").select("full_name,role").eq("user_id",user.id).single();
+ if(error||!profile){await db.auth.signOut();message("Profil pengguna tidak ditemui. Hubungi Admin Utama.");return;}
+ currentProfile=profile;
+ document.getElementById("loginView").style.display="none";
+ document.getElementById("appView").style.display="block";
+ document.getElementById("roleBadge").textContent=profile.role.replace("_"," ").toUpperCase();
+ document.getElementById("welcomeName").textContent="Selamat datang, "+(profile.full_name||user.email);
+ document.getElementById("addTeacherBtn").style.display=isAdmin()?"inline-block":"none";
+ await loadTeachers();
+}
+async function loadTeachers(){
+ const {data,error}=await db.from("teachers").select("*").order("full_name");
+ if(error){alert("Tidak dapat memuatkan guru: "+error.message);return;}
+ teachers=(data||[]).map(t=>({id:t.id,name:t.full_name,role:t.category||"Guru Akademik",status:t.active?"Aktif":"Tidak Aktif"}));
+ renderTeachers();
+}
+function show(id){
+ if(id==="guru"&&!isAdmin()&&currentProfile.role==="pengguna"){/* paparan baca sahaja dibenarkan */}
  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
- if(id==="guru") renderTeachers();
+ if(id==="guru")loadTeachers();
  window.scrollTo(0,0);
 }
-
-function newTeacher() {
- editingId=null;
- document.getElementById("formTitle").textContent="Tambah Guru";
- document.getElementById("name").value="";
- document.getElementById("role").value="Guru Akademik";
- document.getElementById("status").value="Aktif";
- document.getElementById("teacherForm").style.display="block";
- document.getElementById("name").focus();
+function newTeacher(){
+ if(!isAdmin())return alert("Akses pentadbir sahaja.");
+ editingId=null;document.getElementById("formTitle").textContent="Tambah Guru";
+ document.getElementById("name").value="";document.getElementById("teacherRole").value="Guru Akademik";
+ document.getElementById("status").value="Aktif";document.getElementById("teacherForm").style.display="block";
 }
-
-function cancelForm() {
- document.getElementById("teacherForm").style.display="none";
- editingId=null;
+function cancelForm(){document.getElementById("teacherForm").style.display="none";editingId=null;}
+async function saveTeacher(){
+ if(!isAdmin())return alert("Akses pentadbir sahaja.");
+ const name=document.getElementById("name").value.trim(),category=document.getElementById("teacherRole").value,status=document.getElementById("status").value;
+ if(!name)return alert("Sila masukkan nama guru.");
+ const duplicate=teachers.some(t=>t.name.toLowerCase()===name.toLowerCase()&&t.id!==editingId);
+ if(duplicate)return alert("Nama guru ini sudah ada dalam senarai.");
+ const payload={full_name:name,category,active:status==="Aktif"};
+ let result;
+ if(editingId) result=await db.from("teachers").update(payload).eq("id",editingId);
+ else result=await db.from("teachers").insert(payload);
+ if(result.error){alert("Gagal menyimpan: "+result.error.message);return;}
+ cancelForm();await loadTeachers();
 }
-
-function saveTeacher() {
- const name=document.getElementById("name").value.trim();
- const role=document.getElementById("role").value;
- const status=document.getElementById("status").value;
-
- if(!name) {
-  alert("Sila masukkan nama guru.");
-  return;
- }
-
- const duplicate=teachers.some(t=>
-  t.name.toLowerCase()===name.toLowerCase() && t.id!==editingId
- );
- if(duplicate) {
-  alert("Nama guru ini sudah ada dalam senarai.");
-  return;
- }
-
- if(editingId!==null) {
-  const t=teachers.find(x=>x.id===editingId);
-  if(t) {t.name=name;t.role=role;t.status=status;}
- } else {
-  teachers.push({
-   id:Date.now().toString(),
-   name,role,status
-  });
- }
-
- if(persist()) {
-  cancelForm();
-  renderTeachers();
- }
-}
-
-function editTeacher(id) {
- const t=teachers.find(x=>x.id===id);
- if(!t)return;
- editingId=id;
+function editTeacher(id){
+ if(!isAdmin())return alert("Akses pentadbir sahaja.");
+ const t=teachers.find(x=>x.id===id);if(!t)return;editingId=id;
  document.getElementById("formTitle").textContent="Edit Maklumat Guru";
- document.getElementById("name").value=t.name;
- document.getElementById("role").value=t.role;
- document.getElementById("status").value=t.status;
- document.getElementById("teacherForm").style.display="block";
- window.scrollTo(0,0);
+ document.getElementById("name").value=t.name;document.getElementById("teacherRole").value=t.role;
+ document.getElementById("status").value=t.status;document.getElementById("teacherForm").style.display="block";window.scrollTo(0,0);
 }
-
-function deleteTeacher(id) {
- const t=teachers.find(x=>x.id===id);
- if(!t)return;
- if(confirm("Padam rekod "+t.name+"?")) {
-  teachers=teachers.filter(x=>x.id!==id);
-  if(persist())renderTeachers();
- }
+async function deleteTeacher(id){
+ if(!isAdmin())return alert("Akses pentadbir sahaja.");
+ const t=teachers.find(x=>x.id===id);if(!t||!confirm("Padam rekod "+t.name+"?"))return;
+ const {error}=await db.from("teachers").delete().eq("id",id);
+ if(error){alert("Gagal memadam: "+error.message);return;}await loadTeachers();
 }
-
-function renderTeachers() {
- const list=document.getElementById("teacherList");
- const q=document.getElementById("search").value.toLowerCase();
-
+function renderTeachers(){
+ const list=document.getElementById("teacherList"),q=(document.getElementById("search").value||"").toLowerCase();
  document.getElementById("total").textContent=teachers.length;
- document.getElementById("activeCount").textContent=
-  teachers.filter(t=>t.status==="Aktif").length;
- document.getElementById("adminCount").textContent=
-  teachers.filter(t=>t.role!=="Guru Akademik").length;
-
+ document.getElementById("activeCount").textContent=teachers.filter(t=>t.status==="Aktif").length;
+ document.getElementById("adminCount").textContent=teachers.filter(t=>t.role!=="Guru Akademik").length;
  const filtered=teachers.filter(t=>t.name.toLowerCase().includes(q));
-
- if(filtered.length===0) {
-  list.innerHTML='<div class="empty">Tiada rekod guru. Tekan Tambah Guru untuk mula.</div>';
-  return;
- }
-
- list.innerHTML=filtered.map(t=>`
-  <div class="teacher">
-   <div class="teacher-top">
-    <div class="teacher-name">${escapeHTML(t.name)}</div>
-    <span class="badge ${t.status==="Aktif"?"":"off"}">${escapeHTML(t.status)}</span>
-   </div>
-   <div class="teacher-info">${escapeHTML(t.role)}</div>
-   <div class="actions">
-    <button class="btn secondary" onclick="editTeacher('${t.id}')">Edit</button>
-    <button class="btn danger" onclick="deleteTeacher('${t.id}')">Padam</button>
-   </div>
-  </div>
- `).join("");
+ if(!filtered.length){list.innerHTML='<div class="empty">Tiada rekod guru. Tekan Tambah Guru untuk mula.</div>';return;}
+ list.innerHTML=filtered.map(t=>`<div class="teacher"><div class="teacher-top"><div class="teacher-name">${safe(t.name)}</div><span class="badge ${t.status==="Aktif"?"":"off"}">${safe(t.status)}</span></div><div class="teacher-info">${safe(t.role)}</div>${isAdmin()?`<div class="actions"><button class="btn secondary" onclick="editTeacher('${t.id}')">Edit</button><button class="btn danger" onclick="deleteTeacher('${t.id}')">Padam</button></div>`:""}</div>`).join("");
 }
-
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-renderTeachers();
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session)setTimeout(loadApp,0);});
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp();})();
 </script>
 </body>
 </html>

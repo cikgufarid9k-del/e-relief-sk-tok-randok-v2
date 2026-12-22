@@ -37,6 +37,9 @@ label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
 #loginView{max-width:440px;margin:25px auto;padding:0 14px}
 #appView{display:none}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .notice{font-size:12px;padding:10px;border-radius:9px;background:#fff4d9;color:#72540b;margin:10px 0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}th,td{padding:9px 7px;border-bottom:1px solid #e5ebe6;text-align:left;vertical-align:top}th{background:#f1f6f2;color:#29483b}.print-head{display:none}.signature{min-width:125px;height:34px}.two-col{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.small-note{font-size:11px;color:#75847b;line-height:1.5}
+@media(max-width:520px){.two-col{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}header,.no-print,#loginView,footer{display:none!important}#appView{display:block!important}.container{max-width:none;padding:0}.section{display:none!important}#jana.active,#sejarah.active{display:block!important}.print-head{display:block!important;text-align:center;margin-bottom:14px}.panel{border:0;padding:0;margin:0}.table-wrap{overflow:visible}table{min-width:0;font-size:10px}th,td{border:1px solid #777;padding:7px}.signature{height:44px}.print-only{display:table-cell!important}}
 footer{text-align:center;color:#849088;font-size:11px;padding:22px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -97,9 +100,44 @@ footer{text-align:center;color:#849088;font-size:11px;padding:22px}
   <label>🔎 Cari nama guru</label><input id="search" placeholder="Taip nama guru..." oninput="renderTeachers()">
   <div id="teacherList"><div class="empty">Memuatkan data guru...</div></div>
  </section>
- <section id="jana" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Jana Jadual Ganti</h2><p class="muted">Modul agihan automatik akan dibina selepas jadual guru disahkan.</p></div></section>
+ <section id="jana" class="section">
+  <button class="btn secondary back no-print" onclick="show('home')">← Menu Utama</button>
+  <div class="panel">
+   <div class="toolbar"><h2>🗓️ Rekod Ketidakhadiran & Jadual Ganti</h2><span class="badge">Pentadbir</span></div>
+   <div class="two-col no-print">
+    <div><label>Tarikh</label><input id="absenceDate" type="date"></div>
+    <div><label>Guru tidak hadir</label><select id="absentTeacher"><option value="">Pilih guru</option></select></div>
+    <div><label>Sebab</label><select id="absenceReason"><option>MC</option><option>CRK</option><option>Mesyuarat / Kursus / Bengkel / Taklimat</option><option>Urusan rasmi</option><option>Temujanji</option><option>Bertugas di luar / Guru Pengiring</option><option>Lain-lain</option></select></div>
+    <div><label>Catatan</label><input id="absenceNotes" placeholder="Catatan (pilihan)"></div>
+   </div>
+   <button class="btn no-print" style="margin-top:12px" onclick="saveAbsence()">Simpan Ketidakhadiran</button>
+   <div id="absenceStatus" class="small-note" aria-live="polite"></div>
+  </div>
+  <div class="panel no-print">
+   <h3>Tambah Tugasan Guru Ganti</h3>
+   <p class="small-note">Buat masa ini tugasan boleh direkodkan oleh pentadbir. Jana automatik akan diaktifkan selepas jadual waktu sebenar 26 guru dan 11 kelas disahkan serta dimasukkan.</p>
+   <div class="two-col">
+    <div><label>Kelas</label><select id="assignClass"><option value="">Pilih kelas</option></select></div>
+    <div><label>Guru asal / tidak hadir</label><select id="assignAbsent"><option value="">Pilih guru</option></select></div>
+    <div><label>Guru ganti</label><select id="assignRelief"><option value="">Pilih guru</option></select></div>
+    <div><label>Tarikh agihan</label><input id="assignDate" type="date"></div>
+    <div><label>Masa mula</label><input id="assignStart" type="time"></div>
+    <div><label>Masa tamat</label><input id="assignEnd" type="time"></div>
+   </div>
+   <button class="btn" style="margin-top:12px" onclick="saveAssignment()">Simpan Tugasan</button>
+   <div id="assignStatus" class="small-note" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+   <div class="toolbar no-print"><h3>Jadual Ganti Harian</h3><button class="btn" onclick="window.print()">🖨️ Cetak Helaian A4</button></div>
+   <div class="print-head"><h2>SEKOLAH KEBANGSAAN TOK RANDOK</h2><h3>HELAIAN JADUAL GURU GANTI</h3><div id="printDate"></div></div>
+   <div class="no-print"><label>Pilih tarikh untuk paparan / cetakan</label><input id="viewDate" type="date" onchange="loadAssignments()"></div>
+   <div class="table-wrap"><table><thead><tr><th>Bil.</th><th>Masa</th><th>Kelas</th><th>Guru asal</th><th>Guru ganti</th><th class="signature">Tandatangan penerimaan</th></tr></thead><tbody id="assignmentRows"><tr><td colspan="6" class="empty">Tiada agihan untuk tarikh ini.</td></tr></tbody></table></div>
+   <p class="small-note" style="margin-top:18px">Pengesahan pentadbir: ________________________________ &nbsp; Tarikh: ______________</p>
+   <p class="small-note">Guru diminta menandatangani ruangan yang disediakan sebagai pengesahan menerima jadual ganti.</p>
+  </div>
+ </section>
  <section id="waktu" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Jadual Waktu</h2><p class="muted">Pengurusan jadual waktu 11 kelas utama.</p></div></section>
- <section id="sejarah" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Sejarah Agihan</h2><p class="muted">Rekod sejarah akan dipaparkan di sini.</p></div></section>
+ <section id="sejarah" class="section"><button class="btn secondary back no-print" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>📚 Sejarah Agihan</h2><label class="no-print">Pilih tarikh</label><input class="no-print" id="historyDate" type="date" onchange="loadHistory()"><div id="historyRows" class="table-wrap"><p class="empty">Pilih tarikh untuk melihat sejarah agihan.</p></div></div></section>
  <section id="laporan" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Laporan</h2><p class="muted">Laporan guru ganti akan dibina di sini.</p></div></section>
  <section id="tetapan" class="section"><button class="btn secondary back" onclick="show('home')">← Menu Utama</button><div class="panel"><h2>Tetapan Sistem</h2><p class="muted">Tetapan sekolah akan dibina di sini.</p></div></section>
 </main>
@@ -113,7 +151,7 @@ const SUPABASE_URL = "https://quuumshghegsfahbyovw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W2lQQo9WHiY2V4rPfj1ElA_Y8mzHHM3";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser = null, currentProfile = null, teachers = [], editingId = null;
+let currentUser = null, currentProfile = null, teachers = [], editingId = null, classes = [];
 
 document.getElementById("today").textContent = new Date().toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
@@ -136,7 +174,7 @@ async function loadApp(){
  if(!user){document.getElementById("appView").style.display="none";document.getElementById("loginView").style.display="block";return;}
  currentUser=user;
  const {data:profile,error}=await db.from("profiles").select("full_name,role").eq("user_id",user.id).single();
- if(error||!profile){await db.auth.signOut();message("Ralat profil: "+(error?.message||"Rekod profil tiada"));return;}
+ if(error||!profile){await db.auth.signOut();message("Profil pengguna tidak ditemui. Hubungi Admin Utama.");return;}
  currentProfile=profile;
  document.getElementById("loginView").style.display="none";
  document.getElementById("appView").style.display="block";
@@ -144,18 +182,24 @@ async function loadApp(){
  document.getElementById("welcomeName").textContent="Selamat datang, "+(profile.full_name||user.email);
  document.getElementById("addTeacherBtn").style.display=isAdmin()?"inline-block":"none";
  await loadTeachers();
+ loadAbsenceTeacherOptions();
+ await loadClasses();
+ initReliefModule();
 }
 async function loadTeachers(){
  const {data,error}=await db.from("teachers").select("*").order("full_name");
  if(error){alert("Tidak dapat memuatkan guru: "+error.message);return;}
  teachers=(data||[]).map(t=>({id:t.id,name:t.full_name,role:t.category||"Guru Akademik",status:t.active?"Aktif":"Tidak Aktif"}));
  renderTeachers();
+ if(document.getElementById("absentTeacher"))loadAbsenceTeacherOptions();
 }
 function show(id){
  if(id==="guru"&&!isAdmin()&&currentProfile.role==="pengguna"){/* paparan baca sahaja dibenarkan */}
  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  if(id==="guru")loadTeachers();
+ if(id==="sejarah")loadHistory();
+ if(id==="jana")loadAssignments();
  window.scrollTo(0,0);
 }
 function newTeacher(){
@@ -200,6 +244,55 @@ function renderTeachers(){
  if(!filtered.length){list.innerHTML='<div class="empty">Tiada rekod guru. Tekan Tambah Guru untuk mula.</div>';return;}
  list.innerHTML=filtered.map(t=>`<div class="teacher"><div class="teacher-top"><div class="teacher-name">${safe(t.name)}</div><span class="badge ${t.status==="Aktif"?"":"off"}">${safe(t.status)}</span></div><div class="teacher-info">${safe(t.role)}</div>${isAdmin()?`<div class="actions"><button class="btn secondary" onclick="editTeacher('${t.id}')">Edit</button><button class="btn danger" onclick="deleteTeacher('${t.id}')">Padam</button></div>`:""}</div>`).join("");
 }
+
+function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function initReliefModule(){
+ const d=todayISO();['absenceDate','assignDate','viewDate','historyDate'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.value)el.value=d;});
+ loadAbsenceTeacherOptions();loadClassOptions();loadAssignments();
+}
+function loadAbsenceTeacherOptions(){
+ const active=teachers.filter(t=>t.status==='Aktif');
+ ['absentTeacher','assignAbsent','assignRelief'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const keep=el.value;el.innerHTML='<option value="">Pilih guru</option>'+active.map(t=>`<option value="${t.id}">${safe(t.name)}</option>`).join('');if(keep)el.value=keep;});
+}
+async function loadClasses(){
+ const {data,error}=await db.from('classes').select('id,class_name').eq('active',true).order('class_name');
+ if(error){console.warn('Kelas belum dapat dimuat:',error.message);classes=[];}else classes=data||[];
+ loadClassOptions();
+}
+function loadClassOptions(){const el=document.getElementById('assignClass');if(!el)return;const keep=el.value;el.innerHTML='<option value="">Pilih kelas</option>'+classes.map(c=>`<option value="${c.id}">${safe(c.class_name)}</option>`).join('');if(keep)el.value=keep;}
+async function saveAbsence(){
+ if(!isAdmin())return alert('Akses pentadbir sahaja.');
+ const date=document.getElementById('absenceDate').value,teacher_id=document.getElementById('absentTeacher').value,reason=document.getElementById('absenceReason').value,notes=document.getElementById('absenceNotes').value.trim();
+ if(!date||!teacher_id)return alert('Pilih tarikh dan guru tidak hadir.');
+ const {error}=await db.from('teacher_absences').insert({absent_date:date,teacher_id,reason,notes:notes||null,created_by:currentUser.id});
+ const out=document.getElementById('absenceStatus');if(error){out.textContent='Gagal menyimpan: '+error.message;return;}out.textContent='Rekod ketidakhadiran berjaya disimpan.';document.getElementById('absenceNotes').value='';
+}
+async function saveAssignment(){
+ if(!isAdmin())return alert('Akses pentadbir sahaja.');
+ const relief_date=document.getElementById('assignDate').value,class_id=document.getElementById('assignClass').value,absent_teacher_id=document.getElementById('assignAbsent').value,relief_teacher_id=document.getElementById('assignRelief').value,start_time=document.getElementById('assignStart').value,end_time=document.getElementById('assignEnd').value;
+ if(!relief_date||!class_id||!absent_teacher_id||!relief_teacher_id||!start_time||!end_time)return alert('Lengkapkan semua maklumat tugasan.');
+ if(absent_teacher_id===relief_teacher_id)return alert('Guru asal tidak boleh menjadi guru gantinya sendiri.');
+ if(end_time<=start_time)return alert('Masa tamat mesti selepas masa mula.');
+ const {error}=await db.from('relief_assignments').insert({relief_date,class_id,absent_teacher_id,relief_teacher_id,start_time,end_time,created_by:currentUser.id});
+ const out=document.getElementById('assignStatus');if(error){out.textContent='Gagal menyimpan tugasan: '+error.message;return;}out.textContent='Tugasan berjaya disimpan.';await loadAssignments();
+}
+async function loadAssignments(){
+ const date=document.getElementById('viewDate')?.value||todayISO();
+ const printDate=document.getElementById('printDate');if(printDate)printDate.textContent=new Date(date+'T00:00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const body=document.getElementById('assignmentRows');if(!body)return;
+ const {data,error}=await db.from('relief_assignments').select('id,relief_date,start_time,end_time,acceptance_signed,classes(class_name),absent_teacher:teachers!relief_assignments_absent_teacher_id_fkey(full_name),relief_teacher:teachers!relief_assignments_relief_teacher_id_fkey(full_name)').eq('relief_date',date).order('start_time');
+ if(error){body.innerHTML=`<tr><td colspan="6" class="empty">Tidak dapat memuatkan agihan: ${safe(error.message)}</td></tr>`;return;}
+ if(!data?.length){body.innerHTML='<tr><td colspan="6" class="empty">Tiada agihan untuk tarikh ini.</td></tr>';return;}
+ body.innerHTML=data.map((a,i)=>`<tr><td>${i+1}</td><td>${safe(String(a.start_time).slice(0,5))}–${safe(String(a.end_time).slice(0,5))}</td><td>${safe(a.classes?.class_name||'—')}</td><td>${safe(a.absent_teacher?.full_name||'—')}</td><td>${safe(a.relief_teacher?.full_name||'—')}</td><td class="signature">&nbsp;</td></tr>`).join('');
+}
+async function loadHistory(){
+ const date=document.getElementById('historyDate').value,box=document.getElementById('historyRows');if(!date)return;
+ const {data,error}=await db.from('relief_assignments').select('start_time,end_time,classes(class_name),absent_teacher:teachers!relief_assignments_absent_teacher_id_fkey(full_name),relief_teacher:teachers!relief_assignments_relief_teacher_id_fkey(full_name)').eq('relief_date',date).order('start_time');
+ if(error){box.innerHTML=`<p class="notice">Ralat: ${safe(error.message)}</p>`;return;}
+ if(!data?.length){box.innerHTML='<p class="empty">Tiada sejarah agihan pada tarikh dipilih.</p>';return;}
+ box.innerHTML='<table><thead><tr><th>Masa</th><th>Kelas</th><th>Guru asal</th><th>Guru ganti</th></tr></thead><tbody>'+data.map(a=>`<tr><td>${safe(String(a.start_time).slice(0,5))}–${safe(String(a.end_time).slice(0,5))}</td><td>${safe(a.classes?.class_name||'—')}</td><td>${safe(a.absent_teacher?.full_name||'—')}</td><td>${safe(a.relief_teacher?.full_name||'—')}</td></tr>`).join('')+'</tbody></table>';
+}
+
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session)setTimeout(loadApp,0);});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp();})();
 </script>

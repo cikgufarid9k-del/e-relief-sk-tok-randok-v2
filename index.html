@@ -251,8 +251,32 @@ function renderAuditRows(){
  const f=document.getElementById('auditFilter').value;
  const rows=auditRows.filter(x=>f==='all'||(f==='REVIEWED'?x.review&&x.review.review_status==='reviewed':x.status===f));
  if(!rows.length){host.innerHTML='<div class="empty">Tiada rekod bagi penapis ini.</div>';return;}
- host.innerHTML=rows.map(x=>{const reviewed=x.review&&x.review.review_status==='reviewed';const label=reviewed?'TELAH DISEMAK · MASIH DIKECUALIKAN':x.status==='PADAN'?'PADAN TEPAT':x.status==='CONFLICT'?'PERCANGGAHAN MASA':'TIADA PADANAN';const color=reviewed?'':x.status==='PADAN'?'':'off';const busy=x.matched?`${safe(x.matched.start_time)}–${safe(x.matched.end_time)} · ${safe(x.matched.subject||'-')} · ${safe(x.matched.class_code||'-')}`:'Tiada rekod komitmen sepadan';return `<div class="teacher"><div class="teacher-top"><div class="teacher-name">${safe(x.teacher_name)}</div><span class="badge ${color}">${label}</span></div><div class="teacher-info"><b>${safe(x.class_name)}</b> · ${safe(x.day_of_week)} · ${safe(x.start_time)}–${safe(x.end_time)}<br>Subjek kelas: ${safe(x.subject||'-')} · Kumpulan: ${safe(x.teacher_alias||'-')}<br>Rekod komitmen: ${busy}<br><b>Keputusan:</b> ${safe(x.reason)}${x.review&&x.review.notes?`<br><b>Nota pentadbir:</b> ${safe(x.review.notes)}`:''}</div>${isAdmin()&&x.status!=='PADAN'&&!reviewed?`<div class="actions"><button class="btn secondary" onclick="reviewAudit('${x.id}')">Tandakan disemak</button></div>`:''}</div>`;}).join('');
+ host.innerHTML=rows.map(x=>{const reviewed=x.review&&x.review.review_status==='reviewed';const label=reviewed?'TELAH DISEMAK · MASIH DIKECUALIKAN':x.status==='PADAN'?'PADAN TEPAT':x.status==='CONFLICT'?'PERCANGGAHAN MASA':'TIADA PADANAN';const color=reviewed?'':x.status==='PADAN'?'':'off';const busy=x.matched?`${safe(x.matched.start_time)}–${safe(x.matched.end_time)} · ${safe(x.matched.subject||'-')} · ${safe(x.matched.class_code||'-')}`:'Tiada rekod komitmen sepadan';return `<div class="teacher"><div class="teacher-top"><div class="teacher-name">${safe(x.teacher_name)}</div><span class="badge ${color}">${label}</span></div><div class="teacher-info"><b>${safe(x.class_name)}</b> · ${safe(x.day_of_week)} · ${safe(x.start_time)}–${safe(x.end_time)}<br>Subjek kelas: ${safe(x.subject||'-')} · Kumpulan: ${safe(x.teacher_alias||'-')}<br>Rekod komitmen: ${busy}<br><b>Keputusan:</b> ${safe(x.reason)}${x.review&&x.review.notes?`<br><b>Nota pentadbir:</b> ${safe(x.review.notes)}`:''}</div>${isAdmin()&&x.status!=='PADAN'?`<div class="actions">${!reviewed?`<button class="btn secondary" onclick="reviewAudit('${x.id}')">Tandakan disemak</button>`:''}${x.status==='CONFLICT'&&x.matched?`<button class="btn" onclick="correctAuditSlot('${x.id}','class')">Betulkan jadual kelas</button><button class="btn" onclick="correctAuditSlot('${x.id}','teacher')">Betulkan jadual guru</button>`:''}</div>`:''}</div>`;}).join('');
 }
+
+async function correctAuditSlot(id,target){
+ if(!isAdmin())return alert('Akses pentadbir sahaja.');
+ const row=auditRows.find(x=>x.id===id);if(!row||!row.matched)return alert('Rekod konflik tidak ditemui.');
+ const targetLabel=target==='class'?'jadual kelas':'jadual komitmen guru';
+ const current=target==='class'?{start_time:row.start_time,end_time:row.end_time}:{start_time:row.matched.start_time,end_time:row.matched.end_time};
+ const start=prompt('Rujuk jadual rasmi dahulu. Masukkan masa mula baharu untuk '+targetLabel+' (HH:MM). Masa semasa: '+current.start_time, String(current.start_time).slice(0,5));
+ if(start===null)return;
+ const end=prompt('Masukkan masa tamat baharu untuk '+targetLabel+' (HH:MM). Masa semasa: '+current.end_time, String(current.end_time).slice(0,5));
+ if(end===null)return;
+ const reason=prompt('Nyatakan rujukan jadual rasmi / sebab pembetulan. Pembetulan akan direkodkan bersama nama pentadbir.');
+ if(reason===null)return;
+ const valid=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(start.trim())&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(end.trim());
+ if(!valid)return alert('Format masa mesti HH:MM, contoh 08:15.');
+ if(start.trim()>=end.trim())return alert('Masa tamat mesti selepas masa mula.');
+ if(!reason.trim())return alert('Sila nyatakan sebab atau rujukan rasmi.');
+ if(!confirm('Sahkan pembetulan '+targetLabel+' bagi '+row.teacher_name+'?\n'+current.start_time+'–'+current.end_time+' → '+start+'–'+end+'\n\nRekod asal dan perubahan akan disimpan dalam log audit.'))return;
+ const recordId=target==='class'?row.id:row.matched.id;
+ const {error}=await db.rpc('apply_timetable_audit_correction',{p_target:target,p_record_id:recordId,p_start_time:start.trim(),p_end_time:end.trim(),p_reason:reason.trim()});
+ if(error){alert('Pembetulan gagal disimpan: '+error.message+'\nPastikan SQL fungsi pembetulan telah dijalankan.');return;}
+ alert('Pembetulan berjaya direkodkan. Audit akan dijalankan semula. Slot hanya boleh digunakan jika audit baharu menunjukkan padanan tepat.');
+ await runTimetableAudit();
+}
+
 async function reviewAudit(id){
  if(!isAdmin())return alert('Akses pentadbir sahaja.');
  const row=auditRows.find(x=>x.id===id);if(!row)return;

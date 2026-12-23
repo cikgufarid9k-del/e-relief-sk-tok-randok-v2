@@ -103,13 +103,13 @@ footer{text-align:center;color:#849088;font-size:11px;padding:22px}
  <section id="audit" class="section">
   <button class="btn secondary back" onclick="show('home')">← Menu Utama</button>
   <div class="toolbar"><h2>🔎 Audit & Pengesahan Jadual</h2><button id="runAuditBtn" class="btn" onclick="runTimetableAudit()">Jalankan Audit</button></div>
-  <p class="muted">Membandingkan jadual komitmen guru dengan keperluan kelas. Audit ini tidak mengubah jadual asal.</p>
+  <p class="muted">Membandingkan jadual komitmen guru dengan keperluan kelas. Jadual asal tidak diubah. Slot bercanggah atau tiada padanan dikecualikan daripada guru ganti.</p>
   <div class="stats">
    <div class="stat"><b id="auditTotal">—</b><span>Keperluan kelas</span></div>
    <div class="stat"><b id="auditClear">—</b><span>Padanan tepat</span></div>
    <div class="stat"><b id="auditIssue">—</b><span>Perlu semakan</span></div>
   </div>
-  <div class="notice">Peraturan sistem: slot bercanggah sahaja dikecualikan daripada penjanaan automatik. Slot lain yang disahkan tidak terjejas.</div>
+  <div class="notice">Peraturan sistem: slot bercanggah atau tiada padanan sahaja dikecualikan. Tiada guru ganti akan ditugaskan pada slot tersebut. Jadual guru dan kelas tidak diubah; slot lain yang sepadan kekal boleh digunakan.</div>
   <div class="toolbar"><h3>Senarai audit</h3><select id="auditFilter" style="max-width:190px" onchange="renderAuditRows()"><option value="all">Semua status</option><option value="PADAN">Padanan tepat</option><option value="CONFLICT">Percanggahan masa</option><option value="MISSING">Tiada padanan</option><option value="REVIEWED">Disahkan pentadbir</option></select></div>
   <div id="auditList"><div class="empty">Tekan “Jalankan Audit” untuk mula.</div></div>
  </section>
@@ -233,8 +233,8 @@ async function runTimetableAudit(){
    const overlap=candidates.filter(b=>overlaps(b,n));
    let status,reason,matched=null;
    if(exact){status='PADAN';reason='Guru, hari, masa, subjek dan kelas sepadan.';matched=exact;}
-   else if(overlap.length){status='CONFLICT';matched=overlap[0];reason=exactTime.length?'Masa sama tetapi subjek atau kod kelas berbeza.':'Masa komitmen guru bertindih tetapi waktu tidak sama.';}
-   else {status='MISSING';reason='Tiada rekod komitmen guru yang sepadan pada hari dan masa ini.';}
+   else if(overlap.length){status='CONFLICT';matched=overlap[0];reason=exactTime.length?'Masa sama tetapi subjek atau kod kelas berbeza.':'Masa komitmen guru bertindih tetapi waktu tidak sama. Slot ini dikecualikan; tiada guru ganti akan ditugaskan.';}
+   else {status='MISSING';reason='Tiada rekod komitmen guru yang sepadan. Slot ini dikecualikan; tiada guru ganti akan ditugaskan.';}
    const review=reviews.get(n.id);
    return {...n,teacher_name:tm.get(n.teacher_id)||'Nama tidak ditemui',class_name:cm.get(n.class_id)||'Kelas tidak ditemui',status,reason,matched,review};
   });
@@ -251,31 +251,10 @@ function renderAuditRows(){
  const f=document.getElementById('auditFilter').value;
  const rows=auditRows.filter(x=>f==='all'||(f==='REVIEWED'?x.review&&x.review.review_status==='reviewed':x.status===f));
  if(!rows.length){host.innerHTML='<div class="empty">Tiada rekod bagi penapis ini.</div>';return;}
- host.innerHTML=rows.map(x=>{const reviewed=x.review&&x.review.review_status==='reviewed';const label=reviewed?'TELAH DISEMAK · MASIH DIKECUALIKAN':x.status==='PADAN'?'PADAN TEPAT':x.status==='CONFLICT'?'PERCANGGAHAN MASA':'TIADA PADANAN';const color=reviewed?'':x.status==='PADAN'?'':'off';const busy=x.matched?`${safe(x.matched.start_time)}–${safe(x.matched.end_time)} · ${safe(x.matched.subject||'-')} · ${safe(x.matched.class_code||'-')}`:'Tiada rekod komitmen sepadan';return `<div class="teacher"><div class="teacher-top"><div class="teacher-name">${safe(x.teacher_name)}</div><span class="badge ${color}">${label}</span></div><div class="teacher-info"><b>${safe(x.class_name)}</b> · ${safe(x.day_of_week)} · ${safe(x.start_time)}–${safe(x.end_time)}<br>Subjek kelas: ${safe(x.subject||'-')} · Kumpulan: ${safe(x.teacher_alias||'-')}<br>Rekod komitmen: ${busy}<br><b>Keputusan:</b> ${safe(x.reason)}${x.review&&x.review.notes?`<br><b>Nota pentadbir:</b> ${safe(x.review.notes)}`:''}</div>${isAdmin()&&x.status!=='PADAN'?`<div class="actions">${!reviewed?`<button class="btn secondary" onclick="reviewAudit('${x.id}')">Tandakan disemak</button>`:''}${x.status==='CONFLICT'&&x.matched?`<button class="btn" onclick="correctAuditSlot('${x.id}','class')">Betulkan jadual kelas</button><button class="btn" onclick="correctAuditSlot('${x.id}','teacher')">Betulkan jadual guru</button>`:''}</div>`:''}</div>`;}).join('');
+ host.innerHTML=rows.map(x=>{const reviewed=x.review&&x.review.review_status==='reviewed';const label=reviewed?'TELAH DISEMAK · MASIH DIKECUALIKAN':x.status==='PADAN'?'PADAN TEPAT':x.status==='CONFLICT'?'PERCANGGAHAN MASA':'TIADA PADANAN';const color=reviewed?'':x.status==='PADAN'?'':'off';const busy=x.matched?`${safe(x.matched.start_time)}–${safe(x.matched.end_time)} · ${safe(x.matched.subject||'-')} · ${safe(x.matched.class_code||'-')}`:'Tiada rekod komitmen sepadan';return `<div class="teacher"><div class="teacher-top"><div class="teacher-name">${safe(x.teacher_name)}</div><span class="badge ${color}">${label}</span></div><div class="teacher-info"><b>${safe(x.class_name)}</b> · ${safe(x.day_of_week)} · ${safe(x.start_time)}–${safe(x.end_time)}<br>Subjek kelas: ${safe(x.subject||'-')} · Kumpulan: ${safe(x.teacher_alias||'-')}<br>Rekod komitmen: ${busy}<br><b>Keputusan:</b> ${safe(x.reason)}${x.review&&x.review.notes?`<br><b>Nota pentadbir:</b> ${safe(x.review.notes)}`:''}</div>${isAdmin()&&x.status!=='PADAN'?`<div class="actions">${!reviewed?`<button class="btn secondary" onclick="reviewAudit('${x.id}')">Tandakan disemak</button>`:''}</div>`:''}</div>`;}).join('');
 }
 
-async function correctAuditSlot(id,target){
- if(!isAdmin())return alert('Akses pentadbir sahaja.');
- const row=auditRows.find(x=>x.id===id);if(!row||!row.matched)return alert('Rekod konflik tidak ditemui.');
- const targetLabel=target==='class'?'jadual kelas':'jadual komitmen guru';
- const current=target==='class'?{start_time:row.start_time,end_time:row.end_time}:{start_time:row.matched.start_time,end_time:row.matched.end_time};
- const start=prompt('Rujuk jadual rasmi dahulu. Masukkan masa mula baharu untuk '+targetLabel+' (HH:MM). Masa semasa: '+current.start_time, String(current.start_time).slice(0,5));
- if(start===null)return;
- const end=prompt('Masukkan masa tamat baharu untuk '+targetLabel+' (HH:MM). Masa semasa: '+current.end_time, String(current.end_time).slice(0,5));
- if(end===null)return;
- const reason=prompt('Nyatakan rujukan jadual rasmi / sebab pembetulan. Pembetulan akan direkodkan bersama nama pentadbir.');
- if(reason===null)return;
- const valid=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(start.trim())&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(end.trim());
- if(!valid)return alert('Format masa mesti HH:MM, contoh 08:15.');
- if(start.trim()>=end.trim())return alert('Masa tamat mesti selepas masa mula.');
- if(!reason.trim())return alert('Sila nyatakan sebab atau rujukan rasmi.');
- if(!confirm('Sahkan pembetulan '+targetLabel+' bagi '+row.teacher_name+'?\n'+current.start_time+'–'+current.end_time+' → '+start+'–'+end+'\n\nRekod asal dan perubahan akan disimpan dalam log audit.'))return;
- const recordId=target==='class'?row.id:row.matched.id;
- const {error}=await db.rpc('apply_timetable_audit_correction',{p_target:target,p_record_id:recordId,p_start_time:start.trim(),p_end_time:end.trim(),p_reason:reason.trim()});
- if(error){alert('Pembetulan gagal disimpan: '+error.message+'\nPastikan SQL fungsi pembetulan telah dijalankan.');return;}
- alert('Pembetulan berjaya direkodkan. Audit akan dijalankan semula. Slot hanya boleh digunakan jika audit baharu menunjukkan padanan tepat.');
- await runTimetableAudit();
-}
+// Jadual asal tidak boleh diubah melalui modul audit. Slot konflik/tiada padanan dikecualikan sahaja.
 
 async function reviewAudit(id){
  if(!isAdmin())return alert('Akses pentadbir sahaja.');
@@ -284,7 +263,7 @@ async function reviewAudit(id){
  if(!notes.trim())return alert('Sila masukkan catatan semakan.');
  const {error}=await db.from('timetable_audit_reviews').upsert({class_need_id:id,review_status:'reviewed',notes:notes.trim(),reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()},{onConflict:'class_need_id'});
  if(error)return alert('Gagal menyimpan pengesahan: '+error.message);
- alert('Catatan semakan berjaya disimpan. Slot ini kekal dikecualikan daripada penjanaan automatik sehingga sumber jadual dibetulkan dan audit menunjukkan padanan tepat.');
+ alert('Catatan semakan berjaya disimpan. Slot ini kekal dikecualikan daripada penjanaan automatik. Jadual asal tidak diubah. Slot lain yang sepadan tidak terjejas.');
  await runTimetableAudit();
 }
 
